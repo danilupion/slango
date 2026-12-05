@@ -23,5 +23,23 @@
       matchPackageNames: ['ghcr.io/**', 'lscr.io/**', '8gears.container-registry.com/**'],
       minimumReleaseAgeBehaviour: 'timestamp-optional',
     },
+    {
+      // A digest update is a new build of the same tag (an image pinned as tag@sha256): it carries no release
+      // timestamp, so a minimumReleaseAge can never be met and, under internalChecksFilter 'strict', it never even
+      // becomes a branch (gitops' Bitnami Redis digests sat in "Pending Status Checks" from 2026-10-27). The delay is
+      // meaningless for a rebuild anyway; the version updates that matter keep it.
+      matchUpdateTypes: ['digest', 'pinDigest'],
+      minimumReleaseAge: null,
+    },
+    {
+      // All image digest updates of a repository in one PR, opened straight away (the default prCreation). Not
+      // 'not-pending': chart and infrastructure repositories run CI on pull requests only, so a renovate/* branch has
+      // no status to wait for, and the digest branch is refreshed with every upstream rebuild, so it never ages into
+      // prNotPendingHours either (halyard-charts' digest PR stopped appearing after 2026-11-15). app.json5's weekly
+      // group, listed after this, still takes Node.js repositories' digests.
+      matchDatasources: ['docker'],
+      matchUpdateTypes: ['digest'],
+      groupName: 'docker digests',
+    },
   ],
 }
