@@ -43,13 +43,13 @@
     "@slango.configs/oxlint": "workspace:*",
     "@slango.configs/typescript": "workspace:*",
     "@slango.configs/vitest": "workspace:*",
-    "@types/node": "26.6.6",
-    "@vitest/coverage-v8": "5.1.1",
-    "@vitest/ui": "5.1.1",
-    "oxlint": "1.94.0",
-    "oxlint-tsgolint": "7.0.2008",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/ui": "5.1.2",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "type-fest": "6.0.3",
     "typescript": "7.0.2",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   }
 }
