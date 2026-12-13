@@ -1,11 +1,21 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
+
+import { useMounted } from './useMounted.js';
 
 type Options<T> = {
   deps?: unknown[];
   initialValue: T;
 };
+
+type Resolved<T> = {
+  deps: readonly unknown[];
+  value: T;
+};
+
+const sameDeps = (a: readonly unknown[], b: readonly unknown[]): boolean =>
+  a.length === b.length && a.every((dep, index) => Object.is(dep, b[index]));
 
 /**
  * Renders `initialValue` on the server/hydration pass, then resolves the
@@ -16,15 +26,20 @@ export function useClientValue<T>(
   initializer: () => T,
   { deps = [], initialValue }: Options<T>,
 ): T {
-  const [value, setValue] = useState<T>(initialValue);
+  const mounted = useMounted();
+  // The deps the value was resolved with: compared during render instead of in an
+  // effect, since callers own a dependency list of any length.
+  const [resolved, setResolved] = useState<Resolved<T> | null>(null);
 
-  // Dynamic deps by design: callers own the dependency list of `initializer`.
-  // oxlint-disable-next-line react/exhaustive-deps
-  const memoizedInitializer = useMemo(() => initializer, deps);
+  if (!mounted) {
+    return initialValue;
+  }
 
-  useEffect(() => {
-    setValue(memoizedInitializer());
-  }, [memoizedInitializer]);
+  if (resolved === null || !sameDeps(resolved.deps, deps)) {
+    const next = { deps, value: initializer() };
+    setResolved(next);
+    return next.value;
+  }
 
-  return value;
+  return resolved.value;
 }

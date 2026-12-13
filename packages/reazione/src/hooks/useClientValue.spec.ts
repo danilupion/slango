@@ -10,6 +10,21 @@ describe('useClientValue', () => {
     expect(result.current).toBe('client');
   });
 
+  it('renders the initial value while hydrating, then the initializer value', () => {
+    const rendered: string[] = [];
+    const { result } = renderHook(
+      () => {
+        const value = useClientValue(() => 'client', { initialValue: 'server' });
+        rendered.push(value);
+        return value;
+      },
+      { hydrate: true },
+    );
+
+    expect(rendered[0]).toBe('server');
+    expect(result.current).toBe('client');
+  });
+
   it('re-runs the initializer when deps change', () => {
     const initializer = vi.fn((suffix: string) => `value-${suffix}`);
     const { result, rerender } = renderHook(
