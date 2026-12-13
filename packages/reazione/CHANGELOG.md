@@ -1,5 +1,11 @@
 # @slango/reazione
 
+## 1.0.32
+
+### Patch Changes
+
+- 4cfb200: useClientValue: resolve the value during render instead of in an effect (React Compiler compatible); still renders `initialValue` on the server/hydration pass
+
 ## 1.0.31
 
 ### Patch Changes
