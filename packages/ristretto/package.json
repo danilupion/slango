@@ -46,7 +46,7 @@
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/ui": "5.1.2",
-    "oxlint": "1.95.0",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "type-fest": "6.0.3",
     "typescript": "7.0.2",

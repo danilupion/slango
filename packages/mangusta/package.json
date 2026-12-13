@@ -40,7 +40,7 @@
     "nanoid": "^6.0.2"
   },
   "peerDependencies": {
-    "mongoose": "^9.13.1",
+    "mongoose": "^9.13.4",
     "vitest": "^5.0.5"
   },
   "peerDependenciesMeta": {
@@ -55,8 +55,8 @@
     "@types/bcrypt": "6.0.0",
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/ui": "5.1.2",
-    "mongoose": "9.13.1",
-    "oxlint": "1.95.0",
+    "mongoose": "9.13.4",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
