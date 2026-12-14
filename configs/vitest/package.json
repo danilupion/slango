@@ -40,7 +40,7 @@
   "devDependencies": {
     "@slango.configs/oxlint": "workspace:*",
     "@slango.configs/typescript": "workspace:*",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
