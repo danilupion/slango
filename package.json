@@ -34,7 +34,7 @@
     "prepare": "[ \"$PACKAGED\" = true ] && echo 'Skipping prepare for packaged production dependencies install' || husky"
   },
   "devDependencies": {
-    "@changesets/cli": "3.1.0",
+    "@changesets/cli": "3.2.0",
     "@slango.configs/lint-staged": "workspace:*",
     "@slango.configs/oxlint": "workspace:*",
     "@slango.configs/prettier": "workspace:*",
@@ -43,7 +43,7 @@
     "lint-staged": "17.7.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "turbo": "2.11.14"
   },
   "engines": {
