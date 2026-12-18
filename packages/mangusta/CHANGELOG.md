@@ -1,5 +1,11 @@
 # @slango/mangusta
 
+## 2.1.78
+
+### Patch Changes
+
+- 4fb9144: Dependencies bump
+
 ## 2.1.77
 
 ### Patch Changes
