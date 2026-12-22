@@ -1,6 +1,6 @@
 {
   "name": "@slango/mangusta",
-  "version": "2.1.78",
+  "version": "2.1.79",
   "private": false,
   "description": "Mongoose middlewares and utilities",
   "repository": {
