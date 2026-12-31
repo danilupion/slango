@@ -41,7 +41,7 @@
     "@slango.configs/scripts": "workspace:*",
     "husky": "9.1.7",
     "lint-staged": "17.7.1",
-    "oxlint": "1.99.0",
+    "oxlint": "1.100.0",
     "oxlint-tsgolint": "7.1.2000",
     "prettier": "3.10.3",
     "turbo": "2.11.17"
